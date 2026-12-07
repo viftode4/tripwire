@@ -1,7 +1,7 @@
 import json, os, tempfile
 from tripwire import Runtime, Step, FaultInjector
 from tripwire.runtime import FULL, NAIVE
-def steps(): return [Step("a","t",lambda:{"x":1}), Step("b","t",lambda a:{"y":a["x"]+1},("a",),check=lambda o:"y" in o)]
+def steps(): return [Step("a","t",lambda:{"x":1},check=lambda o:"x" in o), Step("b","t",lambda a:{"y":a["x"]+1},("a",),check=lambda o:"y" in o)]
 def test_clean():
     r=Runtime(NAIVE).run(steps()); assert r.ok and r.outputs["b"]=={"y":2}
 def test_resume():
