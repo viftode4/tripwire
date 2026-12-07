@@ -1,0 +1,72 @@
+{
+ "0.0": {
+  "naive": {
+   "success": 1.0,
+   "calls_per_task": 4.0
+  },
+  "retry": {
+   "success": 1.0,
+   "calls_per_task": 4.0
+  },
+  "full": {
+   "success": 1.0,
+   "calls_per_task": 4.0
+  }
+ },
+ "0.1": {
+  "naive": {
+   "success": 0.63,
+   "calls_per_task": 3.385
+  },
+  "retry": {
+   "success": 0.915,
+   "calls_per_task": 4.485
+  },
+  "full": {
+   "success": 1.0,
+   "calls_per_task": 4.36
+  }
+ },
+ "0.2": {
+  "naive": {
+   "success": 0.37,
+   "calls_per_task": 2.935
+  },
+  "retry": {
+   "success": 0.76,
+   "calls_per_task": 5.03
+  },
+  "full": {
+   "success": 1.0,
+   "calls_per_task": 4.785
+  }
+ },
+ "0.3": {
+  "naive": {
+   "success": 0.215,
+   "calls_per_task": 2.62
+  },
+  "retry": {
+   "success": 0.665,
+   "calls_per_task": 5.485
+  },
+  "full": {
+   "success": 0.99,
+   "calls_per_task": 5.23
+  }
+ },
+ "0.4": {
+  "naive": {
+   "success": 0.095,
+   "calls_per_task": 2.265
+  },
+  "retry": {
+   "success": 0.5,
+   "calls_per_task": 6.145
+  },
+  "full": {
+   "success": 0.97,
+   "calls_per_task": 5.825
+  }
+ }
+}
