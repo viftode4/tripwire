@@ -1,4 +1,6 @@
 import json, os, tempfile
+from copy import deepcopy
+from llm_bench import coarse_match, consistent, exact_match, make_receipt, read_fixture_layout
 from tripwire import Runtime, Step, FaultInjector
 from tripwire.runtime import FULL, NAIVE
 def steps(): return [Step("a","t",lambda:{"x":1},check=lambda o:"x" in o), Step("b","t",lambda a:{"y":a["x"]+1},("a",),check=lambda o:"y" in o)]
@@ -11,6 +13,27 @@ def test_full_survives_faults():
     ok=sum(Runtime(FULL,FaultInjector(0.3,seed=i)).run(steps()).ok for i in range(100)); assert ok>=95
 def test_exception_is_fault():
     r=Runtime(NAIVE).run([Step("a","t",lambda:1/0)]); assert not r.ok
+
+def test_receipt_score_rejects_consistent_wrong_fields():
+    for seed in range(48):
+        text, truth = make_receipt(seed)
+        output = read_fixture_layout(text)
+        assert exact_match(output, truth)
+
+        renamed = deepcopy(output)
+        renamed["items"][0]["name"] = "Not printed on the receipt"
+        assert consistent(renamed) and coarse_match(renamed, truth)
+        assert not exact_match(renamed, truth)
+
+        shifted_tax = deepcopy(output)
+        shifted_tax["tax"] = round(output["tax"] + 0.01, 2)
+        assert consistent(shifted_tax) and coarse_match(shifted_tax, truth)
+        assert not exact_match(shifted_tax, truth)
+
+        reordered = deepcopy(output)
+        reordered["items"].reverse()
+        assert exact_match(reordered, truth)
+
 if __name__=="__main__":
     for k,v in list(globals().items()):
         if k.startswith("test_"): v(); print("ok",k)
