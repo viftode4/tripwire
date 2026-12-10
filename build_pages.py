@@ -1,6 +1,7 @@
 """Export the Tripwire demo to a static directory for GitHub Pages."""
 
 import argparse
+from shutil import copyfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -13,7 +14,7 @@ SOURCE = (
 )
 
 
-def build(destination):
+def build(destination, video=None):
     destination.mkdir(parents=True, exist_ok=True)
     (destination / '.nojekyll').touch()
     for name in ('style.css', 'app.js', 'browser.js', 'worker.js'):
@@ -22,6 +23,12 @@ def build(destination):
     html = html.replace('  <script defer src="./app.js">', (
         '  <script defer src="./browser.js"></script>\n  <script defer src="./app.js">'
     ))
+    if video is not None:
+        copyfile(video, destination / 'tripwire-walkthrough.mp4')
+        html = html.replace('    </header>', (
+            '      <p><a href="./tripwire-walkthrough.mp4">Watch the technical walkthrough</a></p>\n'
+            '    </header>'
+        ))
     (destination / 'index.html').write_text(html)
     with ZipFile(destination / 'workflow.zip', 'w', compression=ZIP_DEFLATED) as bundle:
         for name in SOURCE:
@@ -31,4 +38,6 @@ def build(destination):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path)
-    build(parser.parse_args().destination)
+    parser.add_argument('--video', type=Path, help='technical walkthrough MP4 to publish')
+    options = parser.parse_args()
+    build(options.destination, options.video)

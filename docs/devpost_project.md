@@ -29,6 +29,7 @@ The benchmark measures parent-price verification with a known mask and
 simulated source reads.
 
 [Interactive build](https://viftode4.github.io/tripwire/) ·
+[Technical walkthrough](https://viftode4.github.io/tripwire/tripwire-walkthrough.mp4) ·
 [Source and setup](https://github.com/viftode4/tripwire) ·
 [Architecture and walkthrough](https://github.com/viftode4/tripwire/blob/master/docs/live_receipt_demo.md) ·
 [Paired benchmark](https://github.com/viftode4/tripwire/blob/master/docs/cord_rounding_result.md)
