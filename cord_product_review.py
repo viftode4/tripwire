@@ -20,8 +20,12 @@ def price_from_product(item):
         return None
     if any(child.keys() & (ADJUSTMENTS | {"price"}) for child in items(item.get("sub"))):
         return None
-    match = QUANTITY.fullmatch(item.get("cnt", "").strip())
-    unit = whole_idr(item.get("unitprice", "").strip().removeprefix("@"))
+    raw_quantity = item.get("cnt")
+    raw_unit = item.get("unitprice")
+    if not isinstance(raw_quantity, str) or not isinstance(raw_unit, str):
+        return None
+    match = QUANTITY.fullmatch(raw_quantity.strip())
+    unit = whole_idr(raw_unit.strip().removeprefix("@"))
     if match is None or unit is None or int(match[1]) == 0:
         return None
     return int(match[1]) * unit
