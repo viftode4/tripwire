@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tripwire · Receipt review</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./browser.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">Tripwire</p>
+      <h1>Receipt review</h1>
+      <p>Recover from a reader fault and see which receipt digit Tripwire verifies before releasing prices.</p>
+    </header>
+    <div class="workspace">
+      <section class="receipt" aria-labelledby="receipt-title">
+        <h2 id="receipt-title">Observed receipt</h2>
+        <p>CORD-v2 train row 197, in IDR. One observed unit price was deliberately changed.</p>
+        <table>
+          <thead><tr><th>Line</th><th>Unit price</th><th>Qty</th><th>Line price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>20,455</td><td>1</td><td>2?,455</td></tr>
+            <tr><th scope="row">2</th><td>20,455</td><td>2</td><td>4?,909</td></tr>
+            <tr><th scope="row">3</th><td>909</td><td>1</td><td>909</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Show printed source for manual review</summary>
+          <p>Line 1 · 25,455<br>Line 2 · 40,909<br>Line 3 · 909</p>
+        </details>
+      </section>
+      <section class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Run settings</h2>
+        <form id="run">
+          <label>Verification policy
+            <select id="policy">
+              <option value="rounding">Rounding-aware products</option>
+              <option value="exact">Exact products</option>
+            </select>
+          </label>
+          <label>Injected reader fault
+            <select id="fault">
+              <option value="timeout">First call times out</option>
+              <option value="invalid">First response fails verification</option>
+              <option value="offline">Primary unavailable, use fallback</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label>Source reads
+            <select id="mode">
+              <option value="simulated">Simulated reads from the fixture</option>
+              <option value="manual">Enter requested digits</option>
+            </select>
+          </label>
+          <button type="submit">Run receipt</button>
+        </form>
+      </section>
+    </div>
+    <section class="execution" aria-labelledby="execution-title">
+      <h2 id="execution-title">Execution trace</h2>
+      <p id="outcome" role="status">Run the receipt to see the tool calls and verification result.</p>
+      <form id="review" hidden>
+        <label id="digit-label" for="digit">Thousands digit</label>
+        <input id="digit" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" required>
+        <button type="submit">Verify digit</button>
+        <p>The trace replays with the digits supplied so far.</p>
+      </form>
+      <ol id="trace"></ol>
+      <details id="raw-details" hidden>
+        <summary>View trace JSON</summary>
+        <pre id="raw"></pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
