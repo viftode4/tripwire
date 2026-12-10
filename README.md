@@ -111,6 +111,8 @@ tests a separate family of corruption on the same annotated receipts.
 
 ## Interactive receipt demo
 
+[Open the interactive judge build](https://viftode4.github.io/tripwire/).
+
 Run `python3 receipt_demo.py` and open the address printed by the server.
 The browser shows actual runtime events as Tripwire retries or falls back,
 requests a receipt digit, and releases a price list. The [setup and walkthrough](docs/live_receipt_demo.md)
