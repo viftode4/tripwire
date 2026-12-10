@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!receipt_demo.py
+!receipt_walkthrough.py
+!cord_rounding.py
+!cord_one_fault.py
+!cord_product_review.py
+!cord_review.py
+!tripwire/
+!tripwire/*.py
+!demo/
+!demo/index.html
+!demo/app.js
+!demo/style.css

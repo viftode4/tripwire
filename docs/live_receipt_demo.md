@@ -1,0 +1,49 @@
+# Tripwire receipt review demo
+
+Start the demo with Python 3.10 or later.
+
+    python3 receipt_demo.py
+
+Open the address printed by the server, or build and start the same workflow
+in Docker.
+
+    docker build -t tripwire-receipt-demo .
+    docker run --rm -p 127.0.0.1:8765:8765 tripwire-receipt-demo
+
+The demo uses CORD-v2 train row 197 with one changed unit price and two
+masked digits. It runs without a provider account. Faults are injected on
+purpose, and the simulated source reader returns the recorded printed digit.
+Manual review uses the digit supplied in the browser.
+
+## Workflow
+
+1. The browser sends the verification policy, injected reader fault and
+   source review mode to the HTTP endpoint.
+2. Tripwire runs the evidence reader as its first step. The output check
+   rejects malformed records. A transient fault triggers a retry. If the
+   primary tool exhausts its attempts, the fallback supplies the fixture
+   through the same structural check.
+3. The second step computes feasible line prices using the observed
+   quantities and unit prices. It requests a source digit only when
+   surviving prices still disagree. Source digit reads run through Tripwire
+   too. In manual mode the workflow returns the requested line and replays
+   with the supplied digits on the next request.
+4. The response includes the resulting prices, distinct counts of source
+   reads and runtime calls, and the actual runtime events. Exactness is
+   measured against the printed fixture prices after release.
+
+## Walkthrough
+
+- Run **Exact products** with **First call times out**. Tripwire retries
+  successfully, reads line 2 and incorrectly releases 20,455 IDR for line 1.
+- Run **Rounding-aware products** with the same fault. Tripwire reads line 1
+  and releases the correct 25,455 IDR, also with one digit read.
+- Select **Primary unavailable** and **Enter requested digits**. Tripwire
+  records four failed primary attempts, accepts the fallback and asks for
+  line 1. Open the printed source and enter 5. The trace shows the fallback,
+  source read and release. Expand **View trace JSON** to inspect the events.
+
+The test fixture exercises runtime recovery and field verification. The
+[paired benchmark](cord_rounding_result.md) measures price recovery on a
+larger set of CORD-v2 annotations. The [live extraction audit](../README.md#results-reproducible)
+records a separate experiment that used a model provider.

@@ -1,6 +1,7 @@
 import json, os, tempfile
 from copy import deepcopy
 from llm_bench import coarse_match, consistent, exact_match, make_receipt, read_fixture_layout
+from receipt_demo import run_receipt
 from tripwire import Runtime, Step, FaultInjector
 from tripwire.runtime import FULL, NAIVE
 def steps(): return [Step("a","t",lambda:{"x":1},check=lambda o:"x" in o), Step("b","t",lambda a:{"y":a["x"]+1},("a",),check=lambda o:"y" in o)]
@@ -33,6 +34,23 @@ def test_receipt_score_rejects_consistent_wrong_fields():
         reordered = deepcopy(output)
         reordered["items"].reverse()
         assert exact_match(reordered, truth)
+
+def test_receipt_workflow_requests_digit_after_fallback():
+    pending = run_receipt('offline', 'rounding', 'manual', {})
+    assert pending['ok']
+    assert pending['review'] == {'status': 'review_required', 'row': 0}
+    assert [event['kind'] for event in pending['trace'] if event['ev'] == 'fault'] == ['timeout'] * 4
+    fallback = pending['trace'][4]
+    assert fallback['step'] == 'read_evidence' and fallback['via'] == 'fallback'
+
+    result = run_receipt('offline', 'rounding', 'manual', {'0': 5})
+    assert result['ok']
+    assert result['review']['prices'] == [25455, 40909, 909]
+    assert result['review']['digit_reads'] == 1
+    assert [event['step'] for event in result['trace'] if event['step'].startswith('read_line_')] == [
+        'read_line_1',
+    ]
+
 
 if __name__=="__main__":
     for k,v in list(globals().items()):

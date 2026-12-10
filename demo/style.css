@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #24231f;
+  background: #f2efe7;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+main { width: min(940px, calc(100% - 32px)); margin: 56px auto; }
+header { padding: 0 0 26px; }
+.brand { color: #805127; font-weight: 750; margin: 0; }
+h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(42px, 8vw, 72px); margin: 0; line-height: 1.1; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+header p:last-child { color: #565047; margin-bottom: 0; }
+.workspace { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+section { border-radius: 12px; padding: 24px; }
+.receipt, .controls { background: #fffdf6; border: 1px solid #dcd5c7; }
+.receipt p, details { font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 18px 0; }
+th, td { padding: 8px 4px; border-bottom: 1px solid #e8e2d7; text-align: right; }
+th:first-child { text-align: left; }
+thead { font-size: 13px; }
+label { display: block; font-size: 14px; font-weight: 650; }
+select, input, button { font: inherit; border-radius: 6px; min-height: 38px; }
+select { display: block; width: 100%; margin: 3px 0 12px; padding: 4px 8px; border: 1px solid #b8afa0; color: inherit; background: white; }
+button { border: 1px solid transparent; padding: 6px 15px; background: #73421d; color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: wait; }
+summary { cursor: pointer; font-weight: 650; }
+.execution { margin-top: 16px; background: #242720; color: #f7f4e9; }
+.execution p { margin: 8px 0; }
+#trace { padding-left: 24px; }
+#trace li { margin: 7px 0; padding-left: 5px; }
+#trace .fault { color: #ffd197; }
+#trace .ok { color: #ccedb6; }
+#review { margin: 16px 0; }
+#review input { padding: 4px 8px; width: 52px; }
+#review button { background: #f3d9ae; color: #24231f; }
+pre { overflow: auto; max-height: 360px; }
+:focus-visible { outline: 3px solid #cc7840; outline-offset: 3px; }
+@media (max-width: 690px) {
+  main { margin: 28px auto; }
+  .workspace { grid-template-columns: 1fr; }
+  section { padding: 16px; }
+}

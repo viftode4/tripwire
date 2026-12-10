@@ -108,3 +108,10 @@ commands](docs/cord_rounding_result.md).
 Run `python3 receipt_walkthrough.py` to see which digit each policy requests
 on the same failed receipt. The [adjacent-digit swap replay](docs/cord_transposition_result.md)
 tests a separate family of corruption on the same annotated receipts.
+
+## Interactive receipt demo
+
+Run `python3 receipt_demo.py` and open the address printed by the server.
+The browser shows actual runtime events as Tripwire retries or falls back,
+requests a receipt digit, and releases a price list. The [setup and walkthrough](docs/live_receipt_demo.md)
+describe the Docker build, fixture and fault controls.
