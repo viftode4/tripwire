@@ -1,0 +1,84 @@
+{
+  "reference": {
+    "receipts": 1000,
+    "start_seed": 0,
+    "review_all_digits": 4485,
+    "first": {
+      "digits_reviewed": 3391,
+      "exact": 1000,
+      "receipts_reviewing_0_digits": 2,
+      "receipts_reviewing_1_digits": 23,
+      "receipts_reviewing_2_digits": 255,
+      "receipts_reviewing_3_digits": 244,
+      "receipts_reviewing_4_digits": 254,
+      "receipts_reviewing_5_digits": 222
+    },
+    "balanced": {
+      "digits_reviewed": 3314,
+      "exact": 1000,
+      "receipts_reviewing_0_digits": 2,
+      "receipts_reviewing_1_digits": 36,
+      "receipts_reviewing_2_digits": 263,
+      "receipts_reviewing_3_digits": 247,
+      "receipts_reviewing_4_digits": 249,
+      "receipts_reviewing_5_digits": 203
+    }
+  },
+  "fresh_seeds": {
+    "receipts": 1000,
+    "start_seed": 1000,
+    "review_all_digits": 4497,
+    "first": {
+      "digits_reviewed": 3414,
+      "exact": 1000,
+      "receipts_reviewing_0_digits": 1,
+      "receipts_reviewing_1_digits": 21,
+      "receipts_reviewing_2_digits": 255,
+      "receipts_reviewing_3_digits": 244,
+      "receipts_reviewing_4_digits": 244,
+      "receipts_reviewing_5_digits": 235
+    },
+    "balanced": {
+      "digits_reviewed": 3341,
+      "exact": 1000,
+      "receipts_reviewing_0_digits": 1,
+      "receipts_reviewing_1_digits": 31,
+      "receipts_reviewing_2_digits": 268,
+      "receipts_reviewing_3_digits": 242,
+      "receipts_reviewing_4_digits": 242,
+      "receipts_reviewing_5_digits": 216
+    }
+  },
+  "wrong_subtotal_fresh_seeds": {
+    "receipts": 1000,
+    "start_seed": 1000,
+    "subtotal_error_cents": [
+      -1,
+      1
+    ],
+    "review_all_digits": 4497,
+    "trust_observed_subtotal": {
+      "abstained": 708,
+      "digits_reviewed": 3121,
+      "wrong": 292
+    },
+    "allow_one_cent_subtotal_error": {
+      "exact": 1000,
+      "digits_reviewed": 3538
+    }
+  },
+  "one_omission_budget_fresh_seeds": {
+    "receipts": 1000,
+    "start_seed": 1000,
+    "review_all_digits": 4497,
+    "one_omission": {
+      "exact": 1000,
+      "digits_reviewed": 1912
+    },
+    "two_omissions": {
+      "abstained": 599,
+      "digits_reviewed": 1427,
+      "wrong": 401
+    }
+  }
+}

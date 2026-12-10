@@ -55,3 +55,44 @@ Trying all ten digits restores that coverage in the flagged row. The third arm
 is given the damaged row and a correct price prefix, and assumes the true digits
 are present in all other rows. The simulated alternatives measure reconciliation
 under those assumptions. OCR accuracy remains unmeasured.
+
+**4. Targeted review (`python3 receipt_review.py`)** — keep all ten possible
+final digits in every price with a readable prefix. Keep every price list
+that fits the readable quantities and the subtotal. If several lists remain,
+ask for one price digit from the source. Pick the row that leaves the
+fewest surviving lists in the worst case, filter by the answer, and repeat.
+Release prices only once a single list remains. An empty set calls for a
+fresh reading of the source. A single list is correct whenever the true
+list was in the starting set and every requested digit was read correctly.
+
+The replay compares this rule with questioning the first unresolved row and
+with reading every digit. It also tests two different assumptions that
+can remove the true list: treating a one-cent subtotal error as exact, and
+allowing one missing OCR candidate when two rows have omissions.
+
+With the correct subtotal and all ten digits allowed per row, reviewing the
+first unresolved row took 3,414 checks on the 1,000 fresh fixtures. Balancing
+the remaining lists took 3,341 checks, 25.7% fewer than the 4,497 for full
+review. Both policies recovered all 1,000 price lists. When the observed
+subtotal was one cent off, trusting it produced 292 wrong releases and
+708 abstentions. Allowing a one-cent subtotal error recovered all 1,000
+with 3,538 checks, 21.3% below full review.
+
+On the 1,000 fresh fixtures, allowing at most one missing candidate across
+the receipt took 1,912 digit checks versus 4,497 for full review, a 57.5%
+reduction, and resolved all 1,000 receipts exactly when one row omitted the
+true digit. This arm considers every row as the possible omission. With a
+second omitted digit, the same policy returned 401 wrong price lists and
+abstained on 599. The omission bound must be justified by the input source
+before applying that policy.
+
+For seed 1009, reading $84.28 instead of $84.27 as the exact subtotal made the
+checker ask about rows 3, 1, and 2, then infer a wrong price of $2.66 for the
+last row. Allowing a one-cent error changed the questions to rows 3, 1, and 4.
+The same three checks recovered the true $2.65 price.
+
+Arithmetic constraints already appear in receipt restoration systems, including
+the [NTIRE 2026 receipt challenge report](https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Guan_NTIRE_2026_Challenge_on_End-to-End_Financial_Receipt_Restoration_and_Reasoning_CVPRW_2026_paper.pdf).
+The [saved replay](docs/receipt_review_results.json) reports source digit
+checks after arithmetic reconciliation. It uses synthetic receipts and
+simulates each requested digit with the correct value.
