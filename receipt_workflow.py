@@ -1,6 +1,7 @@
 """Receipt verification workflow for the demo transports."""
 
 from dataclasses import asdict
+import re
 
 from cord_one_fault import Check, PLACE, mask, normalized, review_digits
 from cord_rounding import rounding_aware
@@ -12,6 +13,8 @@ from tripwire.runtime import FULL
 FAULTS = ('none', 'timeout', 'invalid', 'offline')
 POLICIES = {'exact': lambda checks, fixed, _domains: normalized(checks, fixed),
             'rounding': rounding_aware}
+NUMBER = r'(?:0|[1-9][0-9]{0,8})'
+VISIBLE_PRICE = re.compile(rf'(?:{NUMBER}|(?:[1-9][0-9]{{0,4}})?\?[0-9]{{3}})')
 
 
 class ReviewNeeded(Exception):
@@ -19,28 +22,70 @@ class ReviewNeeded(Exception):
         self.row = row
 
 
-def valid_evidence(evidence):
-    if not isinstance(evidence, list) or len(evidence) != len(OBSERVED_CHECKS):
+def valid_evidence(evidence, expected):
+    if not isinstance(evidence, list) or len(evidence) != len(expected):
         return False
     return all(
         isinstance(check, dict)
         and check.keys() == {'field', 'row', 'value', 'quantity'}
-        and check['field'] == 'product'
-        and type(check['row']) is int and check['row'] == row
+        and check['field'] == original.field
+        and type(check['row']) is type(original.row) and check['row'] == original.row
         and type(check['value']) is int and check['value'] >= 0
-        and type(check['quantity']) is int and check['quantity'] > 0
-        for row, check in enumerate(evidence)
+        and (check['quantity'] is None if original.quantity is None else
+             type(check['quantity']) is int and check['quantity'] > 0)
+        for check, original in zip(evidence, expected)
     )
 
 
-def run_receipt(fault, policy, mode, answers):
-    fixed, lower = mask(PRINTED_PRICES, PLACE)
-    domains = tuple((0, 0) if bound is None else (bound, 9) for bound in lower)
+def parse_receipt(receipt):
+    if not isinstance(receipt, str) or len(receipt) > 600:
+        raise ValueError('Enter up to 12 receipt lines and an optional subtotal')
+    fixed, domains, checks = [], [], []
+    subtotal = None
+    for line in receipt.splitlines():
+        fields = line.split()
+        if not fields:
+            continue
+        if fields[0].lower() == 'subtotal':
+            if subtotal is not None or len(fields) != 2 or not re.fullmatch(NUMBER, fields[1]):
+                raise ValueError('Enter at most one subtotal as “subtotal AMOUNT”')
+            subtotal = int(fields[1])
+            continue
+        if (len(fields) != 3 or not all(re.fullmatch(NUMBER, value) for value in fields[:2])
+                or not VISIBLE_PRICE.fullmatch(fields[2]) or int(fields[0]) == 0):
+            raise ValueError('Use quantity, unit price, and visible line price on each line. Mask only the thousands digit.')
+        quantity, unit = map(int, fields[:2])
+        visible = fields[2]
+        checks.append(Check('product', len(fixed), unit, quantity))
+        fixed.append(int(visible.replace('?', '0')))
+        domains.append((int(visible.startswith('?')), 9) if '?' in visible else (0, 0))
+    if not 1 <= len(fixed) <= 12:
+        raise ValueError('Enter between 1 and 12 receipt lines')
+    if subtotal is not None:
+        checks.append(Check('subtotal_price', None, subtotal))
+    return fixed, domains, checks
+
+
+def run_receipt(fault, policy, mode, answers, receipt=None):
+    if receipt is None:
+        fixed, lower = mask(PRINTED_PRICES, PLACE)
+        domains = tuple((0, 0) if bound is None else (bound, 9) for bound in lower)
+        observed_checks = OBSERVED_CHECKS
+    else:
+        if mode != 'manual':
+            raise ValueError('Use manual source review for your own receipt')
+        fixed, domains, observed_checks = parse_receipt(receipt)
+    masked_rows = {str(index): lo for index, (lo, hi) in enumerate(domains) if lo != hi}
+    if not isinstance(answers, dict) or any(
+        row not in masked_rows or type(digit) is not int or not masked_rows[row] <= digit <= 9
+        for row, digit in answers.items()
+    ):
+        raise ValueError('Enter a valid thousands digit for the requested line')
     runtime = Runtime(FULL)
     calls = 0
 
     def evidence():
-        return [asdict(check) for check in OBSERVED_CHECKS]
+        return [asdict(check) for check in observed_checks]
 
     def primary():
         nonlocal calls
@@ -72,11 +117,14 @@ def run_receipt(fault, policy, mode, answers):
         except ReviewNeeded as pending:
             return {'status': 'review_required', 'row': pending.row}
         prices = [base + PLACE * digit for base, digit in zip(fixed, digits)]
-        return {'status': 'released', 'prices': prices, 'digit_reads': reads,
-                'exact_lines': sum(a == b for a, b in zip(prices, PRINTED_PRICES))}
+        result = {'status': 'released', 'prices': prices, 'digit_reads': reads}
+        if receipt is None:
+            result['exact_lines'] = sum(a == b for a, b in zip(prices, PRINTED_PRICES))
+        return result
 
     result = runtime.run([
-        Step('read_evidence', 'primary_reader', primary, check=valid_evidence,
+        Step('read_evidence', 'primary_reader', primary,
+             check=lambda data: valid_evidence(data, observed_checks),
              fallback=evidence),
         Step('review_prices', 'price_reconciliation', review, deps=('read_evidence',)),
     ])
@@ -93,10 +141,4 @@ def parse_run(body):
     if (fault not in FAULTS or policy not in ('exact', 'rounding')
             or mode not in ('manual', 'simulated')):
         raise ValueError('Choose a listed fault, policy, and review mode')
-    answers = body.get('answers', {})
-    if not isinstance(answers, dict) or any(
-        row not in ('0', '1') or type(digit) is not int or not 0 <= digit <= 9
-        for row, digit in answers.items()
-    ):
-        raise ValueError('Enter a single thousands digit for the requested line')
-    return run_receipt(fault, policy, mode, answers)
+    return run_receipt(fault, policy, mode, body.get('answers', {}), body.get('receipt'))

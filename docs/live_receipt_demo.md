@@ -48,6 +48,25 @@ The test fixture exercises runtime recovery and field verification. The
 larger set of CORD-v2 annotations. The [live extraction audit](../README.md#results-reproducible)
 records a separate experiment that used a model provider.
 
+## Bring your own receipt
+
+Open **Use your own receipt** and enter quantity, unit price, and visible line
+price in whole IDR. Use `?` for an unknown thousands digit. Include a subtotal
+only when it equals the sum of the line prices before adjustments. The
+workflow allows one failed product or subtotal check. Use the printed receipt
+to answer any digit requests. Exact-field scoring is available for the CORD
+sample, where the printed prices are recorded.
+
+Try this synthetic example of unit prices rounded to whole IDR:
+
+    2 1201 ?401
+    2 1701 ?401
+    subtotal 5802
+
+The rounding-aware policy releases 2,401 and 3,401 IDR without digit reads.
+The exact-product policy requests both digits and releases the same prices
+after you enter 2 and 3.
+
 ## Browser build
 
 The GitHub Pages build runs the same Python workflow inside a browser worker.

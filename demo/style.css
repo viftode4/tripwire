@@ -21,11 +21,16 @@ th, td { padding: 8px 4px; border-bottom: 1px solid #e8e2d7; text-align: right; 
 th:first-child { text-align: left; }
 thead { font-size: 13px; }
 label { display: block; font-size: 14px; font-weight: 650; }
+label[hidden] { display: none; }
 select, input, button { font: inherit; border-radius: 6px; min-height: 38px; }
 select { display: block; width: 100%; margin: 3px 0 12px; padding: 4px 8px; border: 1px solid #b8afa0; color: inherit; background: white; }
 button { border: 1px solid transparent; padding: 6px 15px; background: #73421d; color: #fff; cursor: pointer; }
 button:disabled { opacity: 0.6; cursor: wait; }
 summary { cursor: pointer; font-weight: 650; }
+.custom { margin-top: 12px; }
+.custom label { margin-top: 12px; }
+.custom p { margin: 6px 0; }
+.custom textarea { width: 100%; padding: 8px; border: 1px solid #b8afa0; border-radius: 6px; resize: vertical; font: inherit; }
 .execution { margin-top: 16px; background: #242720; color: #f7f4e9; }
 .execution p { margin: 8px 0; }
 #trace { padding-left: 24px; }

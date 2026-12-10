@@ -30,6 +30,15 @@
           <summary>Show printed source for manual review</summary>
           <p>Line 1 · 25,455<br>Line 2 · 40,909<br>Line 3 · 909</p>
         </details>
+        <details class="custom">
+          <summary>Use your own receipt</summary>
+          <label for="custom-receipt">Quantity, unit price, visible line price</label>
+          <p id="receipt-format">Enter one line per item. Use whole IDR without commas and replace the thousands digit with <code>?</code> where it needs review. You can add <code>subtotal AMOUNT</code> if it equals the sum of line prices before adjustments.</p>
+          <textarea id="custom-receipt" form="run" rows="4" maxlength="600"
+                    aria-describedby="receipt-format receipt-assumptions"
+                    placeholder="2 1201 ?401&#10;2 1701 ?401&#10;subtotal 5802"></textarea>
+          <p id="receipt-assumptions">Tripwire allows one failed product or subtotal check. Keep the printed receipt handy to answer any digit requests. Clear the input to use the sample again.</p>
+        </details>
       </section>
       <section class="controls" aria-labelledby="controls-title">
         <h2 id="controls-title">Run settings</h2>

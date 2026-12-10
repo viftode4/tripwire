@@ -1,7 +1,7 @@
 import json, os, tempfile
 from copy import deepcopy
 from llm_bench import coarse_match, consistent, exact_match, make_receipt, read_fixture_layout
-from receipt_workflow import run_receipt
+from receipt_workflow import parse_run, run_receipt
 from tripwire import Runtime, Step, FaultInjector
 from tripwire.runtime import FULL, NAIVE
 def steps(): return [Step("a","t",lambda:{"x":1},check=lambda o:"x" in o), Step("b","t",lambda a:{"y":a["x"]+1},("a",),check=lambda o:"y" in o)]
@@ -50,6 +50,30 @@ def test_receipt_workflow_requests_digit_after_fallback():
     assert [event['step'] for event in result['trace'] if event['step'].startswith('read_line_')] == [
         'read_line_1',
     ]
+
+def test_custom_receipt_uses_its_own_evidence_and_manual_reads():
+    request = {
+        'fault': 'invalid', 'mode': 'manual', 'policy': 'rounding',
+        'receipt': '2 1201 ?401\n2 1701 ?401\nsubtotal 5802',
+    }
+    rounded = parse_run(request)
+    assert rounded['ok']
+    assert rounded['review'] == {'status': 'released', 'prices': [2401, 3401], 'digit_reads': 0}
+    assert any(event['ev'] == 'fault' for event in rounded['trace'])
+
+    request['policy'] = 'exact'
+    assert parse_run(request)['review'] == {'status': 'review_required', 'row': 0}
+    request['answers'] = {'0': 0}
+    try:
+        parse_run(request)
+    except ValueError as error:
+        assert 'valid thousands digit' in str(error)
+    else:
+        raise AssertionError('Accepted a leading zero')
+    request['answers'] = {'0': 2}
+    assert parse_run(request)['review'] == {'status': 'review_required', 'row': 1}
+    request['answers']['1'] = 3
+    assert parse_run(request)['review'] == {'status': 'released', 'prices': [2401, 3401], 'digit_reads': 2}
 
 
 if __name__=="__main__":
