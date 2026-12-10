@@ -24,17 +24,23 @@ function eventText(event) {
   return `${event.step} · accepted on attempt ${event.attempt + 1}`;
 }
 
+async function requestReceipt(input) {
+  const response = await fetch('/api/run', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(input)
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+
 async function execute() {
   const buttons = document.querySelectorAll('button');
   buttons.forEach(button => { button.disabled = true; });
   try {
-    const response = await fetch('/api/run', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(run)
-    });
-    const data = await response.json();
-    if (!response.ok || !data.ok) throw new Error(data.error);
+    const data = await (window.runReceipt || requestReceipt)(run);
+    if (!data.ok) throw new Error(data.error);
     trace.replaceChildren(...data.trace.map(event => {
       const row = document.createElement('li');
       row.className = event.ev;

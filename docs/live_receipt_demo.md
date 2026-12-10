@@ -47,3 +47,13 @@ The test fixture exercises runtime recovery and field verification. The
 [paired benchmark](cord_rounding_result.md) measures price recovery on a
 larger set of CORD-v2 annotations. The [live extraction audit](../README.md#results-reproducible)
 records a separate experiment that used a model provider.
+
+## Browser build
+
+The GitHub Pages build runs the same Python workflow inside a browser worker.
+It uses [Pyodide 0.27.7](https://pyodide.org/en/0.27.7/) to run Python and
+downloads only the runtime and a small source bundle. No provider keys or
+receipt uploads are needed. Build the site with:
+
+    python3 build_pages.py /tmp/tripwire-pages
+    python3 -m http.server 8767 --directory /tmp/tripwire-pages

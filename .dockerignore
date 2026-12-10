@@ -1,6 +1,7 @@
 **
 !Dockerfile
 !receipt_demo.py
+!receipt_workflow.py
 !receipt_walkthrough.py
 !cord_rounding.py
 !cord_one_fault.py

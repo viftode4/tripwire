@@ -1,7 +1,7 @@
 import json, os, tempfile
 from copy import deepcopy
 from llm_bench import coarse_match, consistent, exact_match, make_receipt, read_fixture_layout
-from receipt_demo import run_receipt
+from receipt_workflow import run_receipt
 from tripwire import Runtime, Step, FaultInjector
 from tripwire.runtime import FULL, NAIVE
 def steps(): return [Step("a","t",lambda:{"x":1},check=lambda o:"x" in o), Step("b","t",lambda a:{"y":a["x"]+1},("a",),check=lambda o:"y" in o)]
