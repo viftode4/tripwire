@@ -1,0 +1,237 @@
+{
+  "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+  "inputs": {
+    "train.jsonl": "f08b715ac0302d838a59b57709845c011f95eef3252cbf66ca00af008503e1e4",
+    "validation.jsonl": "336f0f68b65010b6358a9e2197dc9f24109b5e0722790f9c79f538486504d1e7",
+    "test.jsonl": "5d58f1cc921d6a51d85eed1c229ed606bee70da7bf4468b4461cd736f290fac7"
+  },
+  "excluded": {
+    "train.jsonl": 39,
+    "validation.jsonl": 5,
+    "test.jsonl": 6
+  },
+  "summaries": {
+    "clean": {
+      "cases": 950,
+      "review_all": 2273,
+      "outside_one_failure_model": 0,
+      "line_prices": 2394,
+      "checks_budget_0": 1770,
+      "wrong_budget_0": 0,
+      "wrong_lines_budget_0": 0,
+      "checks_budget_1": 2111,
+      "wrong_budget_1": 0,
+      "wrong_lines_budget_1": 0,
+      "checks_budget_2": 2203,
+      "wrong_budget_2": 0,
+      "wrong_lines_budget_2": 0,
+      "checks_rounding": 2113,
+      "wrong_rounding": 0,
+      "wrong_lines_rounding": 0,
+      "checks_skip_impossible": 2113,
+      "wrong_skip_impossible": 0,
+      "wrong_lines_skip_impossible": 0,
+      "checks_round_and_skip": 2113,
+      "wrong_round_and_skip": 0,
+      "wrong_lines_round_and_skip": 0
+    },
+    "one_substitution": {
+      "cases": 10034,
+      "review_all": 29221,
+      "outside_one_failure_model": 50,
+      "line_prices": 30634,
+      "checks_budget_0": 21259,
+      "wrong_budget_0": 2439,
+      "wrong_lines_budget_0": 2468,
+      "checks_budget_1": 14993,
+      "wrong_budget_1": 18,
+      "wrong_lines_budget_1": 18,
+      "checks_budget_2": 27811,
+      "wrong_budget_2": 0,
+      "wrong_lines_budget_2": 0,
+      "checks_rounding": 14953,
+      "wrong_rounding": 0,
+      "wrong_lines_rounding": 0,
+      "checks_skip_impossible": 22896,
+      "wrong_skip_impossible": 0,
+      "wrong_lines_skip_impossible": 0,
+      "checks_round_and_skip": 22878,
+      "wrong_round_and_skip": 0,
+      "wrong_lines_round_and_skip": 0
+    }
+  },
+  "wrong_examples": {
+    "clean": [
+      [],
+      [],
+      []
+    ],
+    "one_substitution": [
+      [
+        {
+          "split": "train.jsonl",
+          "row": 4,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 40636,
+          "failed": 1,
+          "truth": [
+            3
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "split": "train.jsonl",
+          "row": 4,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 41636,
+          "failed": 1,
+          "truth": [
+            3
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "split": "train.jsonl",
+          "row": 4,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 42636,
+          "failed": 1,
+          "truth": [
+            3
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "split": "train.jsonl",
+          "row": 4,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 44636,
+          "failed": 1,
+          "truth": [
+            3
+          ],
+          "output": [
+            4
+          ]
+        },
+        {
+          "split": "train.jsonl",
+          "row": 4,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 45636,
+          "failed": 1,
+          "truth": [
+            3
+          ],
+          "output": [
+            5
+          ]
+        }
+      ],
+      [
+        {
+          "split": "train.jsonl",
+          "row": 197,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 20455,
+          "failed": 2,
+          "truth": [
+            5,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "split": "train.jsonl",
+          "row": 197,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 21455,
+          "failed": 2,
+          "truth": [
+            5,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "split": "train.jsonl",
+          "row": 197,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 22455,
+          "failed": 2,
+          "truth": [
+            5,
+            0,
+            0
+          ],
+          "output": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "split": "train.jsonl",
+          "row": 197,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 23455,
+          "failed": 2,
+          "truth": [
+            5,
+            0,
+            0
+          ],
+          "output": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "split": "train.jsonl",
+          "row": 197,
+          "line": 0,
+          "field": "unitprice",
+          "replacement": 24455,
+          "failed": 2,
+          "truth": [
+            5,
+            0,
+            0
+          ],
+          "output": [
+            4,
+            0,
+            0
+          ]
+        }
+      ],
+      []
+    ]
+  }
+}

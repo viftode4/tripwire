@@ -127,22 +127,36 @@ def substitutions(check):
                 yield 'cnt', quantity, Check(check.field, check.row, check.value, quantity)
 
 
-def score(summary, wrong_examples, label, check_list, fixed, domains, truth):
+def score(summary, wrong_examples, label, check_list, fixed, domains, truth, policies):
     checks = normalized(check_list, fixed)
     failed = sum(target != (sum(truth) if row is None else truth[row]) for row, target in checks)
     summary['cases'] += 1
     summary['review_all'] += sum(lo != hi for lo, hi in domains)
     summary['outside_one_failure_model'] += failed > 1
+    if policies:
+        summary['line_prices'] += len(truth)
     for budget in (0, 1, 2):
         output, reads = review(domains, checks, truth, budget)
         summary[f'checks_budget_{budget}'] += reads
         summary[f'wrong_budget_{budget}'] += output != truth
         assert output == truth or failed > budget
+        if policies:
+            summary[f'wrong_lines_budget_{budget}'] += sum(
+                observed != expected for observed, expected in zip(output, truth)
+            )
         if output != truth and len(wrong_examples[budget]) < 5:
             wrong_examples[budget].append(dict(label, failed=failed, truth=truth, output=output))
 
+    for name, policy in policies:
+        output, reads = review(domains, policy(check_list, fixed, domains), truth, 1)
+        summary[f'checks_{name}'] += reads
+        summary[f'wrong_{name}'] += output != truth
+        summary[f'wrong_lines_{name}'] += sum(
+            observed != expected for observed, expected in zip(output, truth)
+        )
 
-def replay(paths):
+
+def replay(paths, policies=()):
     summaries = {key: Counter() for key in ('clean', 'one_substitution')}
     wrong_examples = {key: [[], [], []] for key in summaries}
     excluded = Counter()
@@ -162,14 +176,14 @@ def replay(paths):
             truth = tuple((price - base) // PLACE for price, base in zip(prices, fixed))
             checks = supporting_checks(receipt, menu)
             label = dict(split=path.name, row=row)
-            score(summaries['clean'], wrong_examples['clean'], label, checks, fixed, domains, truth)
+            score(summaries['clean'], wrong_examples['clean'], label, checks, fixed, domains, truth, policies)
             for index, check in enumerate(checks):
                 for field, value, replacement in substitutions(check):
                     mutated = list(checks)
                     mutated[index] = replacement
                     detail = dict(label, line=check.row, field=field, replacement=value)
                     score(summaries['one_substitution'], wrong_examples['one_substitution'],
-                          detail, mutated, fixed, domains, truth)
+                          detail, mutated, fixed, domains, truth, policies)
     return dict(source_revision=REVISION, inputs=hashes, excluded=dict(excluded),
                 summaries={key: dict(summary) for key, summary in summaries.items()},
                 wrong_examples=wrong_examples)

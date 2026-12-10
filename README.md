@@ -96,3 +96,11 @@ the [NTIRE 2026 receipt challenge report](https://openaccess.thecvf.com/content/
 The [saved replay](docs/receipt_review_results.json) reports source digit
 checks after arithmetic reconciliation. It uses synthetic receipts and
 simulates each requested digit with the correct value.
+
+**5. Rounding-aware receipt review** — on 10,034 paired single-number
+substitutions in CORD-v2, the previous one-failure policy got 30,616 of
+30,634 parent line prices exactly right with 14,993 simulated digit reads.
+Allowing for rounded printed unit prices recovered all 30,634 with 14,953
+reads, 48.8% fewer than full review. The paired replay uses annotated
+fields and simulated reads. See the [policy, comparison and reproduction
+commands](docs/cord_rounding_result.md).
