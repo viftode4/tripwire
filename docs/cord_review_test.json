@@ -1,0 +1,3322 @@
+{
+  "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+  "input_sha256": "5d58f1cc921d6a51d85eed1c229ed606bee70da7bf4468b4461cd736f290fac7",
+  "1000": {
+    "summary": {
+      "receipts": 100,
+      "evaluable": 94,
+      "excluded": {
+        "unparsed_line_amount": 6
+      },
+      "no_masked_positions": 0,
+      "subtotal": {
+        "matches": 54,
+        "missing": 34,
+        "differs": 6
+      },
+      "agreed_unadjusted": 11,
+      "review_all": 218,
+      "review_all_on_matches": 141,
+      "oracle_checks_on_matches": 78,
+      "printed_subtotal": {
+        "checks": 160,
+        "exact": 93,
+        "wrong": 1,
+        "fallback": 39
+      },
+      "agreed_unadjusted_subtotal": {
+        "checks": 205,
+        "exact": 94,
+        "wrong": 0,
+        "fallback": 83
+      }
+    },
+    "cases": [
+      {
+        "row": 0,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 1,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 2,
+        "review_all": 1,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            24000
+          ],
+          "output": [
+            28000
+          ],
+          "asked": [],
+          "checksum": 28000
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 3,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 4,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 2,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 5,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 6,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 7,
+        "review_all": 1,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 8,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 9,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 10,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 11,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 12,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 13,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 14,
+        "review_all": 6,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 5,
+        "printed_subtotal": {
+          "checks": 5,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 15,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 16,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 17,
+        "review_all": 4,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 3,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 18,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 19,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 20,
+        "review_all": 5,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 3,
+        "printed_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 5,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 21,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 22,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 23,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 24,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 25,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 26,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 27,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 28,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 2,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 29,
+        "review_all": 6,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 5,
+        "printed_subtotal": {
+          "checks": 5,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 30,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 31,
+        "review_all": 2,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 32,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 33,
+        "review_all": 3,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 34,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 35,
+        "review_all": 4,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 36,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 37,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 38,
+        "review_all": 9,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 8,
+        "printed_subtotal": {
+          "checks": 8,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 9,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 39,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 40,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 41,
+        "review_all": 10,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 7,
+        "printed_subtotal": {
+          "checks": 9,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 10,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 42,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 43,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 44,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 45,
+        "review_all": 4,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 46,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 47,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 48,
+        "review_all": 1,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 49,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 50,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 51,
+        "review_all": 4,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 3,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 52,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 53,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 2,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 54,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 55,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 56,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 57,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 58,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 59,
+        "review_all": 9,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 8,
+        "printed_subtotal": {
+          "checks": 8,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 9,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 60,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 61,
+        "review_all": 4,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 62,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 63,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 64,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 65,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 66,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 67,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 68,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 69,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 70,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 71,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 72,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 73,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 74,
+        "review_all": 4,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 3,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 75,
+        "review_all": 6,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 5,
+        "printed_subtotal": {
+          "checks": 5,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 76,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 77,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 78,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 79,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 80,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 81,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 82,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 83,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 84,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 85,
+        "review_all": 11,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 8,
+        "printed_subtotal": {
+          "checks": 10,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 11,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 86,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 87,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 88,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 89,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 90,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 91,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 92,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 93,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 94,
+        "review_all": 4,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 3,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 95,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 96,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 97,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 98,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 99,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      }
+    ]
+  },
+  "1": {
+    "summary": {
+      "receipts": 100,
+      "evaluable": 94,
+      "excluded": {
+        "unparsed_line_amount": 6
+      },
+      "no_masked_positions": 0,
+      "subtotal": {
+        "matches": 54,
+        "missing": 34,
+        "differs": 6
+      },
+      "agreed_unadjusted": 11,
+      "review_all": 227,
+      "review_all_on_matches": 144,
+      "oracle_checks_on_matches": 24,
+      "printed_subtotal": {
+        "checks": 108,
+        "exact": 94,
+        "wrong": 0,
+        "fallback": 40
+      },
+      "agreed_unadjusted_subtotal": {
+        "checks": 210,
+        "exact": 94,
+        "wrong": 0,
+        "fallback": 83
+      }
+    },
+    "cases": [
+      {
+        "row": 0,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 1,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 2,
+        "review_all": 1,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 3,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 4,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 5,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 6,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 7,
+        "review_all": 1,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 8,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 9,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 10,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 11,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 12,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 13,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 14,
+        "review_all": 6,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 15,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 16,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 17,
+        "review_all": 6,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 18,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 19,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 20,
+        "review_all": 5,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 5,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 21,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 22,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 23,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 24,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 25,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 26,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 27,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 28,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 29,
+        "review_all": 6,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 5,
+        "printed_subtotal": {
+          "checks": 5,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 30,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 31,
+        "review_all": 2,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 32,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 33,
+        "review_all": 3,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 34,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 35,
+        "review_all": 4,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 36,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 37,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 38,
+        "review_all": 9,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 9,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 39,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 40,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 41,
+        "review_all": 10,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 8,
+        "printed_subtotal": {
+          "checks": 9,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 10,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 42,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 43,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 44,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 45,
+        "review_all": 4,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 46,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 47,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 48,
+        "review_all": 1,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 49,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 50,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 51,
+        "review_all": 4,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 3,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 52,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 53,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 54,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 55,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 56,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 57,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 58,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 59,
+        "review_all": 9,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 9,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 60,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 61,
+        "review_all": 6,
+        "subtotal": "differs",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 62,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 63,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 64,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 65,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 66,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 67,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 68,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 69,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 70,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 71,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 72,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 73,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 74,
+        "review_all": 4,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 75,
+        "review_all": 6,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 5,
+        "printed_subtotal": {
+          "checks": 5,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 6,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 76,
+        "excluded": "unparsed_line_amount"
+      },
+      {
+        "row": 77,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 78,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 79,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 80,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 81,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 82,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 83,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 84,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 85,
+        "review_all": 11,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 11,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 86,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 87,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 88,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": true,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        }
+      },
+      {
+        "row": 89,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 90,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 91,
+        "review_all": 2,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 92,
+        "review_all": 1,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 93,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 94,
+        "review_all": 4,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 4,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 95,
+        "review_all": 2,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 1,
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 2,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 96,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 97,
+        "review_all": 3,
+        "subtotal": "missing",
+        "agreed_unadjusted": false,
+        "oracle_checks": null,
+        "printed_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 98,
+        "review_all": 3,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 3,
+          "exact": true,
+          "fallback": true
+        }
+      },
+      {
+        "row": 99,
+        "review_all": 1,
+        "subtotal": "matches",
+        "agreed_unadjusted": false,
+        "oracle_checks": 0,
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": true,
+          "fallback": false
+        },
+        "agreed_unadjusted_subtotal": {
+          "checks": 1,
+          "exact": true,
+          "fallback": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+  "input_sha256": "336f0f68b65010b6358a9e2197dc9f24109b5e0722790f9c79f538486504d1e7",
+  "nested_audit": [
+    {
+      "row": 4,
+      "parents": [
+        41000
+      ],
+      "children": [
+        0
+      ],
+      "subtotal": 41000,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 36,
+      "parents": [
+        17272
+      ],
+      "children": [
+        0,
+        0,
+        0
+      ],
+      "subtotal": 17272,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 47,
+      "parents": [
+        42000
+      ],
+      "children": [
+        0
+      ],
+      "subtotal": 42000,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 71,
+      "parents": [
+        19000
+      ],
+      "children": [
+        1000
+      ],
+      "subtotal": 20000,
+      "parent_sum_matches": false,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 1,
+        "fallback": true
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 84,
+      "parents": [
+        24000,
+        24000
+      ],
+      "children": [
+        4000
+      ],
+      "subtotal": 52000,
+      "parent_sum_matches": false,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": false,
+        "checks": 1,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 1,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 2,
+        "fallback": false
+      }
+    },
+    {
+      "row": 86,
+      "parents": [
+        26000
+      ],
+      "children": [
+        26000
+      ],
+      "subtotal": 26000,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": false,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 1,
+        "fallback": true
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 91,
+      "parents": [
+        39091
+      ],
+      "children": [
+        909
+      ],
+      "subtotal": 40000,
+      "parent_sum_matches": false,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 1,
+        "fallback": true
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    }
+  ]
+}

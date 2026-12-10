@@ -1,0 +1,292 @@
+{
+  "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+  "input_sha256": "5d58f1cc921d6a51d85eed1c229ed606bee70da7bf4468b4461cd736f290fac7",
+  "nested_audit": [
+    {
+      "row": 2,
+      "parents": [
+        24000
+      ],
+      "children": [
+        4000
+      ],
+      "subtotal": 28000,
+      "parent_sum_matches": false,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": false,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 1,
+        "fallback": false
+      }
+    },
+    {
+      "row": 7,
+      "parents": [
+        100000
+      ],
+      "children": [
+        909
+      ],
+      "subtotal": 100909,
+      "parent_sum_matches": false,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 1,
+        "fallback": true
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 8,
+      "parents": [
+        45455
+      ],
+      "children": [
+        0,
+        0
+      ],
+      "subtotal": 45455,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 16,
+      "parents": [
+        59091,
+        4545
+      ],
+      "children": [
+        0,
+        0,
+        0
+      ],
+      "subtotal": 63636,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 1,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 1,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 1,
+        "fallback": false
+      }
+    },
+    {
+      "row": 29,
+      "parents": [
+        10909,
+        54455,
+        12727,
+        12727,
+        13636,
+        28182
+      ],
+      "children": [
+        0,
+        0
+      ],
+      "subtotal": 132636,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 5,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 5,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 5,
+        "fallback": false
+      }
+    },
+    {
+      "row": 36,
+      "parents": [
+        40000
+      ],
+      "children": [
+        0
+      ],
+      "subtotal": 40000,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 63,
+      "parents": [
+        19000,
+        38000
+      ],
+      "children": [
+        0
+      ],
+      "subtotal": 57000,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 1,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 1,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 1,
+        "fallback": false
+      }
+    },
+    {
+      "row": 89,
+      "parents": [
+        40000
+      ],
+      "children": [
+        0
+      ],
+      "subtotal": 40000,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 96,
+      "parents": [
+        41000
+      ],
+      "children": [
+        0
+      ],
+      "subtotal": 41000,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    },
+    {
+      "row": 99,
+      "parents": [
+        68180
+      ],
+      "children": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "subtotal": 68180,
+      "parent_sum_matches": true,
+      "parent_and_child_sum_matches": true,
+      "parent_only": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "include_children": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      },
+      "either_convention": {
+        "exact": true,
+        "checks": 0,
+        "fallback": false
+      }
+    }
+  ]
+}

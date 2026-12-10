@@ -58,36 +58,44 @@ def mask(prices, place):
 
 
 def review(fixed, lower, place, subtotal, read_digit):
-    pending = dict((row, bound) for row, bound in enumerate(lower) if bound is not None)
+    subtotals = () if subtotal is None else (subtotal,)
+    return review_targets(fixed, lower, place, subtotals, read_digit)
+
+
+def review_targets(fixed, lower, place, subtotals, read_digit):
+    pending = {row: bound for row, bound in enumerate(lower) if bound is not None}
     prices = list(fixed)
     asked = []
-    target = -1
-    if subtotal is not None:
+    targets = set()
+    for subtotal in subtotals:
         residual, remainder = divmod(subtotal - sum(fixed), place)
         if not remainder:
-            target = residual - sum(pending.values())
+            targets.add(residual - sum(pending.values()))
     counts = Counter(pending.values())
-    while pending and completions(counts[1], counts[0], target):
+    while pending:
+        remaining = sum(completions(counts[1], counts[0], target) for target in targets)
+        if not remaining:
+            break
         branches = {}
         for bound in counts:
             if not counts[bound]:
                 continue
             branches[bound] = tuple(
-                completions(counts[1] - int(bound == 1),
-                            counts[0] - int(bound == 0), target - offset)
+                sum(completions(counts[1] - int(bound == 1),
+                                counts[0] - int(bound == 0), target - offset)
+                    for target in targets)
                 for offset in range(10 - bound)
             )
-        unique = completions(counts[1], counts[0], target) == 1
         row = min(pending, key=lambda row: max(branches[pending[row]]))
         bound = pending.pop(row)
         counts[bound] -= 1
-        if unique:
+        if remaining == 1:
             offset = branches[bound].index(1)
             digit = offset + bound
         else:
             digit = read_digit(row)
             asked.append(row)
-        target -= digit - bound
+        targets = {target - digit + bound for target in targets}
         prices[row] += place * digit
     fallback = bool(pending)
     for row in pending:
@@ -172,13 +180,53 @@ def summarize(cases):
     return summary
 
 
+def nested_audit(receipts):
+    """Explore the split in accounting conventions for priced child items."""
+    place = 1000
+    cases = []
+    for row, receipt in enumerate(receipts):
+        menu = items(receipt.get("menu"))
+        groups = items(receipt.get("sub_total"))
+        if not menu or len(groups) != 1:
+            continue
+        parents = tuple(whole_idr(item.get("price")) for item in menu)
+        children = [whole_idr(sub["price"]) for item in menu
+                    for sub in items(item.get("sub")) if "price" in sub]
+        subtotal = whole_idr(groups[0].get("subtotal_price"))
+        if not children or subtotal is None or None in parents or None in children:
+            continue
+        adjusted = subtotal - sum(children)
+        case = {
+            "row": row, "parents": parents, "children": children, "subtotal": subtotal,
+            "parent_sum_matches": sum(parents) == subtotal,
+            "parent_and_child_sum_matches": sum(parents) == adjusted,
+        }
+        fixed, lower = mask(parents, place)
+
+        def read_digit(index):
+            return parents[index] // place % 10
+
+        for policy, subtotals in (("parent_only", (subtotal,)),
+                                  ("include_children", (adjusted,)),
+                                  ("either_convention", (subtotal, adjusted))):
+            output, asked, fallback = review_targets(fixed, lower, place, subtotals, read_digit)
+            case[policy] = {"exact": output == parents, "checks": len(asked), "fallback": fallback}
+        cases.append(case)
+    return cases
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="Pinned CORD-v2 OCR mirror JSONL")
+    parser.add_argument("--nested-audit", action="store_true", help="Run the exploratory priced sub-item audit")
     args = parser.parse_args()
     content = args.input.read_bytes()
     receipts = [json.loads(line)["gt_parse"] for line in content.splitlines()]
     result = {"source_revision": REVISION, "input_sha256": hashlib.sha256(content).hexdigest()}
+    if args.nested_audit:
+        result["nested_audit"] = nested_audit(receipts)
+        print(json.dumps(result, indent=2))
+        return
     for place in (1000, 1):
         cases = [evaluate(receipt, row, place) for row, receipt in enumerate(receipts)]
         result[str(place)] = {"summary": summarize(cases), "cases": cases}
