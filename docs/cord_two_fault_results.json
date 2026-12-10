@@ -1,0 +1,103 @@
+{
+  "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+  "test_sha256": "5d58f1cc921d6a51d85eed1c229ed606bee70da7bf4468b4461cd736f290fac7",
+  "source": {
+    "rows": 100,
+    "whole_idr_parents": 94,
+    "enrolled": 7,
+    "with_compatible_pair": 7
+  },
+  "clean": {
+    "cases": 7,
+    "line_prices": 11,
+    "reads_full": 11,
+    "outside_exact_1": 0,
+    "wrong_lists_exact_1": 0,
+    "wrong_lines_exact_1": 0,
+    "reads_exact_1": 0,
+    "outside_rounded_1": 0,
+    "wrong_lists_rounded_1": 0,
+    "wrong_lines_rounded_1": 0,
+    "reads_rounded_1": 0,
+    "outside_rounded_2": 0,
+    "wrong_lists_rounded_2": 0,
+    "wrong_lines_rounded_2": 0,
+    "reads_rounded_2": 2
+  },
+  "all_pairs": {
+    "cases": 891,
+    "line_prices": 1701,
+    "reads_full": 1701,
+    "outside_exact_1": 891,
+    "wrong_lists_exact_1": 84,
+    "wrong_lines_exact_1": 84,
+    "reads_exact_1": 1554,
+    "outside_rounded_1": 891,
+    "wrong_lists_rounded_1": 84,
+    "wrong_lines_rounded_1": 84,
+    "reads_rounded_1": 1554,
+    "outside_rounded_2": 0,
+    "wrong_lists_rounded_2": 0,
+    "wrong_lines_rounded_2": 0,
+    "reads_rounded_2": 1013
+  },
+  "compatible_pairs": {
+    "cases": 300,
+    "line_prices": 667,
+    "reads_full": 667,
+    "outside_exact_1": 300,
+    "wrong_lists_exact_1": 84,
+    "wrong_lines_exact_1": 84,
+    "reads_exact_1": 520,
+    "outside_rounded_1": 300,
+    "wrong_lists_rounded_1": 84,
+    "wrong_lines_rounded_1": 84,
+    "reads_rounded_1": 520,
+    "outside_rounded_2": 0,
+    "wrong_lists_rounded_2": 0,
+    "wrong_lines_rounded_2": 0,
+    "reads_rounded_2": 425
+  },
+  "witnesses": {
+    "exact_1_compatible": {
+      "row": 3,
+      "line": 0,
+      "quantity": 1,
+      "unit_price": [
+        11000,
+        10000
+      ],
+      "subtotal": [
+        11000,
+        10000
+      ],
+      "truth": [
+        11000
+      ],
+      "release": [
+        10000
+      ],
+      "reads": 0
+    },
+    "rounded_1_compatible": {
+      "row": 3,
+      "line": 0,
+      "quantity": 1,
+      "unit_price": [
+        11000,
+        10000
+      ],
+      "subtotal": [
+        11000,
+        10000
+      ],
+      "truth": [
+        11000
+      ],
+      "release": [
+        10000
+      ],
+      "reads": 0
+    }
+  }
+}

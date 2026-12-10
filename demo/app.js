@@ -79,7 +79,7 @@ customReceipt.addEventListener('input', () => {
 
 runForm.addEventListener('submit', event => {
   event.preventDefault();
-  run = {answers: {}};
+  run = {answers: {}, failure_budget: Number(document.querySelector('#failure-budget').value)};
   for (const setting of ['policy', 'fault', 'mode']) {
     run[setting] = document.querySelector(`#${setting}`).value;
   }

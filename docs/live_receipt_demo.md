@@ -52,10 +52,11 @@ records a separate experiment that used a model provider.
 
 Open **Use your own receipt** and enter quantity, unit price, and visible line
 price in whole IDR. Use `?` for an unknown thousands digit. Include a subtotal
-only when it equals the sum of the line prices before adjustments. The
-workflow allows one failed product or subtotal check. Use the printed receipt
-to answer any digit requests. Exact-field scoring is available for the CORD
-sample, where the printed prices are recorded.
+only when it equals the sum of the line prices before adjustments. Use
+**Failed checks allowed** to set the budget for potentially wrong product or
+subtotal checks. Use the printed receipt to answer any digit requests.
+Exact-field scoring is available for the CORD sample, where the printed
+prices are recorded.
 
 Try this synthetic example of unit prices rounded to whole IDR:
 
@@ -66,6 +67,13 @@ Try this synthetic example of unit prices rounded to whole IDR:
 The rounding-aware policy releases 2,401 and 3,401 IDR without digit reads.
 The exact-product policy requests both digits and releases the same prices
 after you enter 2 and 3.
+
+To see why the failure budget matters, enter `1 10000 1?000` and
+`subtotal 10000` on separate lines, with an original printed price of
+11,000 IDR. Allowing one failure releases 10,000 IDR. Allowing two asks for
+the thousands digit, and entering 1 releases 11,000 IDR. The
+[two-field replay](cord_two_fault_result.md) measures this failure family
+and includes a clean control.
 
 ## Browser build
 

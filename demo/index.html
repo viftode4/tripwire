@@ -37,7 +37,7 @@
           <textarea id="custom-receipt" form="run" rows="4" maxlength="600"
                     aria-describedby="receipt-format receipt-assumptions"
                     placeholder="2 1201 ?401&#10;2 1701 ?401&#10;subtotal 5802"></textarea>
-          <p id="receipt-assumptions">Tripwire allows one failed product or subtotal check. Keep the printed receipt handy to answer any digit requests. Clear the input to use the sample again.</p>
+          <p id="receipt-assumptions">Choose how many product or subtotal checks may be wrong. Keep the printed receipt handy to answer any digit requests. Clear the input to use the sample again.</p>
         </details>
       </section>
       <section class="controls" aria-labelledby="controls-title">
@@ -47,6 +47,12 @@
             <select id="policy">
               <option value="rounding">Rounding-aware products</option>
               <option value="exact">Exact products</option>
+            </select>
+          </label>
+          <label>Failed checks allowed
+            <select id="failure-budget">
+              <option value="1">One</option>
+              <option value="2">Two</option>
             </select>
           </label>
           <label>Injected reader fault

@@ -66,7 +66,9 @@ def parse_receipt(receipt):
     return fixed, domains, checks
 
 
-def run_receipt(fault, policy, mode, answers, receipt=None):
+def run_receipt(fault, policy, mode, answers, receipt=None, *, failure_budget=1):
+    if type(failure_budget) is not int or failure_budget not in (1, 2):
+        raise ValueError('Choose a failure budget of one or two checks')
     if receipt is None:
         fixed, lower = mask(PRINTED_PRICES, PLACE)
         domains = tuple((0, 0) if bound is None else (bound, 9) for bound in lower)
@@ -113,7 +115,7 @@ def run_receipt(fault, policy, mode, answers, receipt=None):
         checks = [Check(**check) for check in observed]
         targets = POLICIES[policy](checks, fixed, domains)
         try:
-            digits, reads = review_digits(domains, targets, read_digit, budget=1)
+            digits, reads = review_digits(domains, targets, read_digit, budget=failure_budget)
         except ReviewNeeded as pending:
             return {'status': 'review_required', 'row': pending.row}
         prices = [base + PLACE * digit for base, digit in zip(fixed, digits)]
@@ -141,4 +143,5 @@ def parse_run(body):
     if (fault not in FAULTS or policy not in ('exact', 'rounding')
             or mode not in ('manual', 'simulated')):
         raise ValueError('Choose a listed fault, policy, and review mode')
-    return run_receipt(fault, policy, mode, body.get('answers', {}), body.get('receipt'))
+    return run_receipt(fault, policy, mode, body.get('answers', {}), body.get('receipt'),
+                       failure_budget=body.get('failure_budget', 1))

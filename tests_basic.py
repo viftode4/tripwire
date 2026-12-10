@@ -75,6 +75,17 @@ def test_custom_receipt_uses_its_own_evidence_and_manual_reads():
     request['answers']['1'] = 3
     assert parse_run(request)['review'] == {'status': 'released', 'prices': [2401, 3401], 'digit_reads': 2}
 
+def test_two_failure_budget_requests_digit_when_wrong_evidence_agrees():
+    request = {
+        'fault': 'none', 'mode': 'manual', 'policy': 'rounding',
+        'receipt': '1 10000 1?000\nsubtotal 10000',
+    }
+    assert parse_run(request)['review'] == {'status': 'released', 'prices': [10000], 'digit_reads': 0}
+    request['failure_budget'] = 2
+    assert parse_run(request)['review'] == {'status': 'review_required', 'row': 0}
+    request['answers'] = {'0': 1}
+    assert parse_run(request)['review'] == {'status': 'released', 'prices': [11000], 'digit_reads': 1}
+
 
 if __name__=="__main__":
     for k,v in list(globals().items()):
