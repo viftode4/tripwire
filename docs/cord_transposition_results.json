@@ -1,0 +1,75 @@
+{
+  "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+  "inputs": {
+    "train.jsonl": "f08b715ac0302d838a59b57709845c011f95eef3252cbf66ca00af008503e1e4",
+    "validation.jsonl": "336f0f68b65010b6358a9e2197dc9f24109b5e0722790f9c79f538486504d1e7",
+    "test.jsonl": "5d58f1cc921d6a51d85eed1c229ed606bee70da7bf4468b4461cd736f290fac7"
+  },
+  "excluded": {
+    "train.jsonl": 39,
+    "validation.jsonl": 5,
+    "test.jsonl": 6
+  },
+  "summaries": {
+    "clean": {
+      "cases": 950,
+      "review_all": 2273,
+      "outside_one_failure_model": 0,
+      "line_prices": 2394,
+      "checks_budget_0": 1770,
+      "wrong_budget_0": 0,
+      "wrong_lines_budget_0": 0,
+      "checks_budget_1": 2111,
+      "wrong_budget_1": 0,
+      "wrong_lines_budget_1": 0,
+      "checks_budget_2": 2203,
+      "wrong_budget_2": 0,
+      "wrong_lines_budget_2": 0,
+      "checks_rounding": 2113,
+      "wrong_rounding": 0,
+      "wrong_lines_rounding": 0,
+      "checks_skip_impossible": 2113,
+      "wrong_skip_impossible": 0,
+      "wrong_lines_skip_impossible": 0,
+      "checks_round_and_skip": 2113,
+      "wrong_round_and_skip": 0,
+      "wrong_lines_round_and_skip": 0
+    },
+    "one_transposition": {
+      "cases": 1183,
+      "review_all": 3093,
+      "outside_one_failure_model": 8,
+      "line_prices": 3198,
+      "checks_budget_0": 3093,
+      "wrong_budget_0": 0,
+      "wrong_lines_budget_0": 0,
+      "checks_budget_1": 1068,
+      "wrong_budget_1": 0,
+      "wrong_lines_budget_1": 0,
+      "checks_budget_2": 2593,
+      "wrong_budget_2": 0,
+      "wrong_lines_budget_2": 0,
+      "checks_rounding": 1058,
+      "wrong_rounding": 0,
+      "wrong_lines_rounding": 0,
+      "checks_skip_impossible": 2575,
+      "wrong_skip_impossible": 0,
+      "wrong_lines_skip_impossible": 0,
+      "checks_round_and_skip": 2575,
+      "wrong_round_and_skip": 0,
+      "wrong_lines_round_and_skip": 0
+    }
+  },
+  "wrong_examples": {
+    "clean": [
+      [],
+      [],
+      []
+    ],
+    "one_transposition": [
+      [],
+      [],
+      []
+    ]
+  }
+}

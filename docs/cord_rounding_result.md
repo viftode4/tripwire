@@ -56,3 +56,19 @@ parent prices. The exact fields scored here are parent line prices.
 
 The [replay output](cord_rounding_results.json) retains the input hashes,
 exclusions, counts and original policy's failure examples.
+
+## Judge walkthrough
+
+Run the source-reader walkthrough from the repository root. It packages the
+three line prices and the recorded perturbation from row 197, so it needs
+no downloads or provider credentials.
+
+    python3 receipt_walkthrough.py
+
+The exact-product policy asks for the thousands digit of line 2, gets 0,
+and releases 20,455 IDR for line 1. The rounding-aware policy asks for the
+thousands digit of line 1, gets 5, and releases 25,455 IDR. Both make one
+source read. Add the option `--manual` to supply the answers at the prompts.
+
+The separate [adjacent-digit swap replay](cord_transposition_result.md)
+checks how both policies handle another family of input errors.

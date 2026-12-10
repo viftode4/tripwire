@@ -104,3 +104,7 @@ Allowing for rounded printed unit prices recovered all 30,634 with 14,953
 reads, 48.8% fewer than full review. The paired replay uses annotated
 fields and simulated reads. See the [policy, comparison and reproduction
 commands](docs/cord_rounding_result.md).
+
+Run `python3 receipt_walkthrough.py` to see which digit each policy requests
+on the same failed receipt. The [adjacent-digit swap replay](docs/cord_transposition_result.md)
+tests a separate family of corruption on the same annotated receipts.

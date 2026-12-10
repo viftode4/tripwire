@@ -76,6 +76,11 @@ def hypothesis_ranges(domains, checks, skip):
 
 
 def review(domains, checks, truth, budget):
+    return review_digits(domains, checks, truth.__getitem__, budget)
+
+
+def review_digits(domains, checks, read_digit, budget):
+    """Call the source reader only for digits the checks cannot resolve."""
     domains = list(domains)
     omitted = tuple(chain.from_iterable(
         combinations(range(len(checks)), count)
@@ -86,13 +91,16 @@ def review(domains, checks, truth, budget):
         ranges = [bounds for skip in omitted
                   if (bounds := hypothesis_ranges(domains, checks, skip)) is not None]
         if not ranges:
-            return truth, reads + sum(lo != hi for lo, hi in domains)
+            output = tuple(lo if lo == hi else read_digit(row)
+                           for row, (lo, hi) in enumerate(domains))
+            return output, reads + sum(lo != hi for lo, hi in domains)
         merged = [(min(lo for lo, _ in column), max(hi for _, hi in column))
                   for column in zip(*ranges)]
         row = next((index for index, (lo, hi) in enumerate(merged) if lo != hi), None)
         if row is None:
             return tuple(lo for lo, _ in merged), reads
-        domains[row] = (truth[row], truth[row])
+        digit = read_digit(row)
+        domains[row] = (digit, digit)
         reads += 1
 
 
@@ -117,12 +125,12 @@ def replacements(value, place):
             yield replacement
 
 
-def substitutions(check):
+def substitutions(check, replace=replacements):
     field = 'unitprice' if check.quantity is not None else check.field
-    for value in replacements(check.value, PLACE):
+    for value in replace(check.value, PLACE):
         yield field, value, Check(check.field, check.row, value, check.quantity)
     if check.quantity is not None:
-        for quantity in replacements(check.quantity, 1):
+        for quantity in replace(check.quantity, 1):
             if quantity > 0:
                 yield 'cnt', quantity, Check(check.field, check.row, check.value, quantity)
 
@@ -156,8 +164,8 @@ def score(summary, wrong_examples, label, check_list, fixed, domains, truth, pol
         )
 
 
-def replay(paths, policies=()):
-    summaries = {key: Counter() for key in ('clean', 'one_substitution')}
+def replay(paths, policies=(), *, mutation_name='one_substitution', mutate=substitutions):
+    summaries = {key: Counter() for key in ('clean', mutation_name)}
     wrong_examples = {key: [[], [], []] for key in summaries}
     excluded = Counter()
     hashes = {}
@@ -178,11 +186,11 @@ def replay(paths, policies=()):
             label = dict(split=path.name, row=row)
             score(summaries['clean'], wrong_examples['clean'], label, checks, fixed, domains, truth, policies)
             for index, check in enumerate(checks):
-                for field, value, replacement in substitutions(check):
+                for field, value, replacement in mutate(check):
                     mutated = list(checks)
                     mutated[index] = replacement
                     detail = dict(label, line=check.row, field=field, replacement=value)
-                    score(summaries['one_substitution'], wrong_examples['one_substitution'],
+                    score(summaries[mutation_name], wrong_examples[mutation_name],
                           detail, mutated, fixed, domains, truth, policies)
     return dict(source_revision=REVISION, inputs=hashes, excluded=dict(excluded),
                 summaries={key: dict(summary) for key, summary in summaries.items()},
