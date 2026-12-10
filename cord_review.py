@@ -97,7 +97,7 @@ def review_targets(fixed, lower, place, subtotals, read_digit):
             asked.append(row)
         targets = {target - digit + bound for target in targets}
         prices[row] += place * digit
-    fallback = bool(pending)
+    fallback = bool(pending) or (bool(asked) and 0 not in targets)
     for row in pending:
         prices[row] += place * read_digit(row)
         asked.append(row)
