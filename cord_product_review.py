@@ -31,21 +31,29 @@ def price_from_product(item):
     return int(match[1]) * unit
 
 
-def subtotal_targets(receipt, menu):
+def subtotal_targets(receipt, menu, allow_tax_included=False):
     groups = items(receipt.get("sub_total"))
     if len(groups) != 1 or receipt.get("void_menu"):
         return ()
     subtotal = whole_idr(groups[0].get("subtotal_price"))
     if subtotal is None:
         return ()
+    totals = items(receipt.get("total"))
+    tax = whole_idr(groups[0].get("tax_price"))
+    total = whole_idr(totals[0].get("total_price")) if len(totals) == 1 else None
+    amounts = (subtotal,)
+    if (allow_tax_included and groups[0].keys() == {"subtotal_price", "tax_price"}
+            and tax and total == subtotal + tax):
+        amounts += (total,)
     child_prices = [whole_idr(child["price"]) for item in menu
                     for child in items(item.get("sub")) if "price" in child]
     if None in child_prices:
-        return (subtotal,)
-    return (subtotal, subtotal - sum(child_prices))
+        return amounts
+    child_sum = sum(child_prices)
+    return amounts + tuple(amount - child_sum for amount in amounts)
 
 
-def evaluate_products(receipt, row):
+def evaluate_products(receipt, row, explore_tax=False):
     baseline = evaluate(receipt, row, PLACE)
     if "excluded" in baseline:
         return baseline
@@ -74,7 +82,10 @@ def evaluate_products(receipt, row):
         return prices[index] // PLACE % 10
 
     baseline["product_rows"] = inferred
-    for policy, subtotals in zip(POLICIES, ((), gated, targets), strict=True):
+    variants = dict(zip(POLICIES, ((), gated, targets), strict=True))
+    if explore_tax:
+        variants["products_and_either_subtotal_or_tax"] = subtotal_targets(receipt, menu, True)
+    for policy, subtotals in variants.items():
         output, asked, fallback = review_targets(product_fixed, product_lower, PLACE, subtotals, read_digit)
         result = {"checks": len(asked), "exact": output == prices, "fallback": fallback}
         if output != prices:
@@ -83,8 +94,8 @@ def evaluate_products(receipt, row):
     return baseline
 
 
-def replay(content):
-    cases = [evaluate_products(json.loads(line)["gt_parse"], row)
+def replay(content, explore_tax=False):
+    cases = [evaluate_products(json.loads(line)["gt_parse"], row, explore_tax)
              for row, line in enumerate(content.splitlines())]
     evaluated = [case for case in cases if "excluded" not in case]
     summary = {
@@ -94,7 +105,10 @@ def replay(content):
         "review_all": sum(case["review_all"] for case in evaluated),
         "product_digits_inferred": sum(len(case["product_rows"]) for case in evaluated),
     }
-    for policy in ("printed_subtotal", "agreed_unadjusted_subtotal", *POLICIES):
+    policies = ("printed_subtotal", "agreed_unadjusted_subtotal", *POLICIES)
+    if explore_tax:
+        policies += ("products_and_either_subtotal_or_tax",)
+    for policy in policies:
         summary[policy] = {
             "checks": sum(case[policy]["checks"] for case in evaluated),
             "wrong": sum(not case[policy]["exact"] for case in evaluated),
@@ -110,8 +124,9 @@ def replay(content):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
+    parser.add_argument("--explore-tax", action="store_true", help="Include the post-test tax policy")
     args = parser.parse_args()
-    print(json.dumps(replay(args.input.read_bytes()), indent=2))
+    print(json.dumps(replay(args.input.read_bytes(), args.explore_tax), indent=2))
 
 
 if __name__ == "__main__":

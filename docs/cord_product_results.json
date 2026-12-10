@@ -1,0 +1,282 @@
+{
+  "train": {
+    "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+    "input_sha256": "f08b715ac0302d838a59b57709845c011f95eef3252cbf66ca00af008503e1e4",
+    "summary": {
+      "receipts": 800,
+      "evaluable": 761,
+      "excluded": {
+        "unparsed_line_amount": 39
+      },
+      "review_all": 1856,
+      "product_digits_inferred": 364,
+      "printed_subtotal": {
+        "checks": 1370,
+        "wrong": 5
+      },
+      "agreed_unadjusted_subtotal": {
+        "checks": 1747,
+        "wrong": 0
+      },
+      "products": {
+        "checks": 1492,
+        "wrong": 0
+      },
+      "products_and_gated_subtotal": {
+        "checks": 1440,
+        "wrong": 0
+      },
+      "products_and_either_subtotal": {
+        "checks": 1136,
+        "wrong": 2
+      },
+      "products_and_either_subtotal_or_tax": {
+        "checks": 1146,
+        "wrong": 0
+      }
+    },
+    "wrong_cases": [
+      {
+        "row": 50,
+        "product_rows": [],
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            20000,
+            13000
+          ],
+          "output": [
+            20000,
+            10000
+          ],
+          "asked": [],
+          "checksum": 30000
+        },
+        "products_and_either_subtotal": {
+          "checks": 0,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            20000,
+            13000
+          ],
+          "output": [
+            20000,
+            10000
+          ],
+          "asked": [],
+          "targets": [
+            30000,
+            30000
+          ]
+        }
+      },
+      {
+        "row": 182,
+        "product_rows": [],
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            21000
+          ],
+          "output": [
+            25000
+          ],
+          "asked": [],
+          "checksum": 25000
+        }
+      },
+      {
+        "row": 404,
+        "product_rows": [],
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            20000,
+            20000
+          ],
+          "output": [
+            20000,
+            29000
+          ],
+          "asked": [
+            0
+          ],
+          "checksum": 49000
+        }
+      },
+      {
+        "row": 632,
+        "product_rows": [],
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            22000
+          ],
+          "output": [
+            20000
+          ],
+          "asked": [],
+          "checksum": 20000
+        },
+        "products_and_either_subtotal": {
+          "checks": 0,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            22000
+          ],
+          "output": [
+            20000
+          ],
+          "asked": [],
+          "targets": [
+            20000,
+            20000
+          ]
+        }
+      },
+      {
+        "row": 730,
+        "product_rows": [],
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            21000
+          ],
+          "output": [
+            25000
+          ],
+          "asked": [],
+          "checksum": 25000
+        }
+      }
+    ]
+  },
+  "validation": {
+    "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+    "input_sha256": "336f0f68b65010b6358a9e2197dc9f24109b5e0722790f9c79f538486504d1e7",
+    "summary": {
+      "receipts": 100,
+      "evaluable": 95,
+      "excluded": {
+        "unparsed_line_amount": 5
+      },
+      "review_all": 199,
+      "product_digits_inferred": 42,
+      "printed_subtotal": {
+        "checks": 141,
+        "wrong": 1
+      },
+      "agreed_unadjusted_subtotal": {
+        "checks": 188,
+        "wrong": 0
+      },
+      "products": {
+        "checks": 157,
+        "wrong": 0
+      },
+      "products_and_gated_subtotal": {
+        "checks": 150,
+        "wrong": 0
+      },
+      "products_and_either_subtotal": {
+        "checks": 112,
+        "wrong": 0
+      },
+      "products_and_either_subtotal_or_tax": {
+        "checks": 111,
+        "wrong": 0
+      }
+    },
+    "wrong_cases": [
+      {
+        "row": 84,
+        "product_rows": [],
+        "printed_subtotal": {
+          "checks": 1,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            24000,
+            24000
+          ],
+          "output": [
+            24000,
+            28000
+          ],
+          "asked": [
+            0
+          ],
+          "checksum": 52000
+        }
+      }
+    ]
+  },
+  "test": {
+    "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+    "input_sha256": "5d58f1cc921d6a51d85eed1c229ed606bee70da7bf4468b4461cd736f290fac7",
+    "summary": {
+      "receipts": 100,
+      "evaluable": 94,
+      "excluded": {
+        "unparsed_line_amount": 6
+      },
+      "review_all": 218,
+      "product_digits_inferred": 34,
+      "printed_subtotal": {
+        "checks": 160,
+        "wrong": 1
+      },
+      "agreed_unadjusted_subtotal": {
+        "checks": 205,
+        "wrong": 0
+      },
+      "products": {
+        "checks": 184,
+        "wrong": 0
+      },
+      "products_and_gated_subtotal": {
+        "checks": 180,
+        "wrong": 0
+      },
+      "products_and_either_subtotal": {
+        "checks": 139,
+        "wrong": 0
+      },
+      "products_and_either_subtotal_or_tax": {
+        "checks": 140,
+        "wrong": 0
+      }
+    },
+    "wrong_cases": [
+      {
+        "row": 2,
+        "product_rows": [],
+        "printed_subtotal": {
+          "checks": 0,
+          "exact": false,
+          "fallback": false,
+          "truth": [
+            24000
+          ],
+          "output": [
+            28000
+          ],
+          "asked": [],
+          "checksum": 28000
+        }
+      }
+    ]
+  }
+}
