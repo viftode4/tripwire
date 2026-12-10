@@ -4,6 +4,8 @@ const outcome = document.querySelector('#outcome');
 const digit = document.querySelector('#digit');
 const trace = document.querySelector('#trace');
 const rawDetails = document.querySelector('#raw-details');
+const customReceipt = document.querySelector('#custom-receipt');
+const mode = document.querySelector('#mode');
 const formats = new Intl.NumberFormat('en');
 let run;
 let pendingRow;
@@ -60,7 +62,9 @@ async function execute() {
     } else {
       reviewForm.hidden = true;
       const prices = review.prices.map(price => formats.format(price)).join(' / ');
-      outcome.textContent = `${prices} IDR · ${review.exact_lines}/3 exact · ${review.digit_reads} digit read(s) · ${data.tool_calls} runtime calls`;
+      const accuracy = review.exact_lines === undefined
+        ? '' : ` · ${review.exact_lines}/${review.prices.length} exact`;
+      outcome.textContent = `${prices} IDR${accuracy} · ${review.digit_reads} digit read(s) · ${data.tool_calls} runtime calls`;
     }
   } catch (error) {
     outcome.textContent = `Run failed. ${error.message}`;
@@ -69,11 +73,19 @@ async function execute() {
   }
 }
 
+customReceipt.addEventListener('input', () => {
+  mode.closest('label').hidden = Boolean(customReceipt.value.trim());
+});
+
 runForm.addEventListener('submit', event => {
   event.preventDefault();
   run = {answers: {}};
   for (const setting of ['policy', 'fault', 'mode']) {
     run[setting] = document.querySelector(`#${setting}`).value;
+  }
+  if (customReceipt.value.trim()) {
+    run.receipt = customReceipt.value.trim();
+    run.mode = 'manual';
   }
   reviewForm.hidden = true;
   trace.replaceChildren();
