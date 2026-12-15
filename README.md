@@ -109,6 +109,8 @@ Run `python3 receipt_walkthrough.py` to see which digit each policy requests
 on the same failed receipt. The [adjacent-digit swap replay](docs/cord_transposition_result.md)
 tests a separate family of corruption on the same annotated receipts.
 
+**Fresh invoice split (not used for the CORD policy).** On 354 receipts from `mychen76/invoices-and-receipts_ocr_v1`, with one changed unit price and one changed subtotal, budget 2 released 0 wrong lines in 1,422 variants and used 10.4% fewer digit reads than full review. Budget 1 released wrong lines in all of them. The zero is built into this generator (each variant has exactly two rejecting checks), so it is a soundness check on the policy, not a measured error rate. Details, caveats and the one correction made during the run: [docs/fresh_invoice_result.md](docs/fresh_invoice_result.md).
+
 ## Interactive receipt demo
 
 [Open the interactive judge build](https://viftode4.github.io/tripwire/).

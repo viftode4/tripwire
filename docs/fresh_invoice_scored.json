@@ -1,0 +1,17 @@
+{
+  "b0_reads": 0,
+  "b0_wrong_lines": 1422,
+  "b0_wrong_variants": 1422,
+  "b1_reads": 0,
+  "b1_wrong_lines": 1422,
+  "b1_wrong_variants": 1422,
+  "b2_reads": 6051,
+  "b2_savings_vs_full": 0.1044,
+  "b2_wrong_lines": 0,
+  "b2_wrong_variants": 0,
+  "full_reads": 6756,
+  "receipts": 354,
+  "stratum_off_line_receipts": 1,
+  "stratum_subtotal_mismatch": 5,
+  "variants": 1422
+}
