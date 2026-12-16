@@ -33,7 +33,11 @@ allow two checks to be wrong. In a separate stress test with 891 variants
 from seven CORD-v2 receipts, changing both a unit price and a subtotal
 caused 84 wrong releases under the one-failure budget. The two-failure
 budget recovered all 1,701 line prices with 1,013 simulated reads,
-compared with 1,701 for full review.
+compared with 1,701 for full review. This zero holds only for edits within
+the two-failure budget. When one more check was also changed (21,789 cases,
+[third-edit sweep](https://github.com/viftode4/tripwire/blob/master/docs/cord_k3_result.md)),
+the same policy released wrong prices in 27% of cases. Zero wrong releases
+is a claim about the tested budget, not about all edits.
 
 [Interactive build](https://viftode4.github.io/tripwire/) ·
 [Technical walkthrough](https://viftode4.github.io/tripwire/tripwire-walkthrough.mp4) ·
