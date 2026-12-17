@@ -1,0 +1,29 @@
+{
+  "by_family": {
+    "cnt": {
+      "size_1": 2089,
+      "size_2": 1445,
+      "size_5": 152
+    },
+    "price": {
+      "size_1": 8087
+    },
+    "unit": {
+      "size_1": 7752,
+      "size_2": 173
+    }
+  },
+  "receipts": 65,
+  "set_size_hist": {
+    "1": 17928,
+    "2": 1618,
+    "5": 152
+  },
+  "stats": {
+    "edits": 19698,
+    "gold_in_set": 19546,
+    "gold_unrecoverable_zero_line": 152,
+    "skipped_stratum": 835,
+    "unique_and_correct": 17928
+  }
+}
