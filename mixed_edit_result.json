@@ -1,0 +1,130 @@
+{
+  "source_revision": "5554b616668b0c32e77373e028e213ab0f9e7378",
+  "test_sha256": "5d58f1cc921d6a51d85eed1c229ed606bee70da7bf4468b4461cd736f290fac7",
+  "design": "quantity edit and unit-price edit on different lines; pinned split; budgets 0, 1, 2 scored by score_budgets()",
+  "source": {
+    "rows": 100,
+    "whole_idr_parents": 94,
+    "enrolled": 12,
+    "pairs": 2112
+  },
+  "mixed": {
+    "cases": 2112,
+    "line_prices": 5592,
+    "reads_full": 5048,
+    "outside_exact_0": 2112,
+    "wrong_lists_exact_0": 302,
+    "wrong_lines_exact_0": 332,
+    "reads_exact_0": 4572,
+    "outside_rounded_0": 2112,
+    "wrong_lists_rounded_0": 302,
+    "wrong_lines_rounded_0": 332,
+    "reads_rounded_0": 4572,
+    "outside_exact_1": 1840,
+    "wrong_lists_exact_1": 1047,
+    "wrong_lines_exact_1": 1199,
+    "reads_exact_1": 3641,
+    "outside_rounded_1": 1840,
+    "wrong_lists_rounded_1": 1047,
+    "wrong_lines_rounded_1": 1199,
+    "reads_rounded_1": 3641,
+    "outside_exact_2": 0,
+    "wrong_lists_exact_2": 0,
+    "wrong_lines_exact_2": 0,
+    "reads_exact_2": 3664,
+    "outside_rounded_2": 0,
+    "wrong_lists_rounded_2": 0,
+    "wrong_lines_rounded_2": 0,
+    "reads_rounded_2": 3664
+  },
+  "witnesses": {
+    "exact_1": {
+      "row": 13,
+      "quantity_line": 0,
+      "quantity": [
+        1,
+        2
+      ],
+      "unit_line": 1,
+      "unit_price": [
+        3000,
+        1000
+      ],
+      "truth": [
+        43636,
+        3000
+      ],
+      "release": [
+        43636,
+        1000
+      ],
+      "reads": 1
+    },
+    "rounded_1": {
+      "row": 13,
+      "quantity_line": 0,
+      "quantity": [
+        1,
+        2
+      ],
+      "unit_line": 1,
+      "unit_price": [
+        3000,
+        1000
+      ],
+      "truth": [
+        43636,
+        3000
+      ],
+      "release": [
+        43636,
+        1000
+      ],
+      "reads": 1
+    },
+    "exact_0": {
+      "row": 13,
+      "quantity_line": 1,
+      "quantity": [
+        1,
+        2
+      ],
+      "unit_line": 0,
+      "unit_price": [
+        43636,
+        40636
+      ],
+      "truth": [
+        43636,
+        3000
+      ],
+      "release": [
+        40636,
+        6000
+      ],
+      "reads": 0
+    },
+    "rounded_0": {
+      "row": 13,
+      "quantity_line": 1,
+      "quantity": [
+        1,
+        2
+      ],
+      "unit_line": 0,
+      "unit_price": [
+        43636,
+        40636
+      ],
+      "truth": [
+        43636,
+        3000
+      ],
+      "release": [
+        40636,
+        6000
+      ],
+      "reads": 0
+    }
+  }
+}
