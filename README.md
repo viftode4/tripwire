@@ -111,6 +111,27 @@ tests a separate family of corruption on the same annotated receipts.
 
 **Fresh invoice split (not used for the CORD policy).** On 354 receipts from `mychen76/invoices-and-receipts_ocr_v1`, with one changed unit price and one changed subtotal, budget 2 released 0 wrong lines in 1,422 variants (edits within the two-failure budget only) and used 10.4% fewer digit reads than full review. Budget 1 released wrong lines in all of them. The zero is built into this generator (each variant has exactly two rejecting checks), so it is a soundness check on the policy, not a measured error rate. Details, caveats and the one correction made during the run: [docs/fresh_invoice_result.md](docs/fresh_invoice_result.md).
 
+**Real receipt totals under injected faults** — on 200 receipts sampled (seed 0)
+from the 344 in WildReceipt whose annotated prices reconcile (item prices sum to
+the subtotal, and subtotal plus tax and tips equals the total), the same
+fault injector as `bench.py` gave these success rates:
+
+| Fault rate | Naive | Retry | Full |
+|---|---|---|---|
+| 0.0 | 1.00 | 1.00 | 1.00 |
+| 0.1 | 0.71 | 0.94 | 1.00 |
+| 0.2 | 0.47 | 0.83 | 1.00 |
+| 0.3 | 0.32 | 0.74 | 0.99 |
+| 0.4 | 0.18 | 0.61 | 0.99 |
+
+Caveat: WildReceipt's annotated text labels stand in for OCR, so this tests
+orchestration on real receipt values, not OCR accuracy. The faults are
+injected, not produced by a model. A separate run of the same script, in a
+clean directory, printed the same numbers on 24 Dec 2026. Reproduce with
+`python3 wild_receipt_bench.py DATA_DIR OUT_JSON`, where `DATA_DIR` holds the
+extracted `train.txt` and `test.txt` from the WildReceipt tar. Code:
+[wild_receipt_bench.py](wild_receipt_bench.py).
+
 ## Interactive receipt demo
 
 [Open the interactive judge build](https://viftode4.github.io/tripwire/).
